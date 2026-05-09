@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Nuestro Trato ✨</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       CANVAS: Partículas flotantes de corazones
+  ══════════════════════════════════════════════ -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ══════════════════════════════════════════════
+       AUDIO: Música de fondo automática
+  ══════════════════════════════════════════════ -->
+  <audio id="bg-music" loop>
+    <source src="musica fondo.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón mute flotante -->
+  <button id="mute-btn" title="Silenciar música">🎵</button>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 1 — INTRO ROMÁNTICA
+  ══════════════════════════════════════════════ -->
+  <section id="intro" class="section">
+
+    <!-- Fondo con blur y overlay -->
+    <div class="bg-image" style="background-image: url('fondo principal.jpeg');"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- GIF decorativo izquierdo — flota lentamente -->
+    <img src="Cat Kitty GIF.gif" alt="kitty gif" class="deco-gif gif-left" />
+
+    <!-- GIF decorativo derecho — flota lentamente -->
+    <img src="Dance Cat GIF.gif" alt="dance cat gif" class="deco-gif gif-right" />
+
+    <!-- Contenido central de la intro -->
+    <div class="intro-content">
+      <div class="halo"></div>
+      <p class="eyebrow">— para ti, solo para ti —</p>
+      <h1 class="title-main">✨ Nuestro Trato ✨</h1>
+      <p class="subtitle">Amor, solo para recordar... 💕</p>
+      <button class="cta-btn" id="open-btn">
+        <span class="btn-inner">💌 Abrir Contrato</span>
+      </button>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-hint">
+      <div class="chevron"></div>
+      <div class="chevron"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 2 — CONTRATO
+  ══════════════════════════════════════════════ -->
+  <section id="contract" class="section">
+
+    <div class="bg-image" style="background-image: url('fondo final.jpeg');"></div>
+    <div class="bg-overlay overlay-contract"></div>
+
+    <div class="contract-layout">
+
+      <!-- Foto Alem (izquierda) -->
+      <div class="person-card person-left">
+        <div class="photo-frame">
+          <img src="alem.jpeg" alt="Alem" class="person-photo" />
+          <div class="photo-glow"></div>
+        </div>
+        <p class="person-name">💕 Alem</p>
+      </div>
+
+      <!-- Tarjeta del contrato (centro) -->
+      <div class="contract-card glass">
+        <div class="contract-deco-top">✦ ✦ ✦</div>
+
+        <h2 class="contract-title">✨ Nuestro Trato ✨</h2>
+        <p class="contract-tagline">Amor, solo para recordar... 💕</p>
+
+        <div class="contract-divider"></div>
+
+        <p class="contract-body">
+          Prometemos disfrazarnos de lo que sea, sin peros y sin la palabra <strong>"NO"</strong> 😼
+        </p>
+
+        <div class="contract-items">
+          <p>📸 Fotos ilimitadas</p>
+          <p>🎥 Videos ilimitados</p>
+          <p>😽 Besitos antes, durante y después</p>
+        </div>
+
+        <p class="contract-valid">Válido para siempre ♾️</p>
+
+        <div class="contract-divider"></div>
+
+        <p class="contract-proof-title">Prueba oficial:</p>
+        <div class="contract-proof">
+          <p>🎭 Disfraces</p>
+          <p>😹 Gritos felices</p>
+          <p>😈 💕 Solo tú y yo, cuando sea y donde sea. Cuando queramos.</p>
+        </div>
+
+        <p class="contract-love">Te amo muchísimo ❤️</p>
+
+        <div class="contract-deco-bottom">✦ ✦ ✦</div>
+
+        <!-- Botones de aceptación -->
+        <div class="btn-group">
+          <button class="accept-btn btn-alem" id="btn-alem">💕 Alem acepta</button>
+          <button class="accept-btn btn-male" id="btn-male">😽 Male acepta</button>
+          <button class="reject-btn" id="btn-no">🙄 No acepta</button>
+        </div>
+      </div>
+
+      <!-- Foto Male (derecha) -->
+      <div class="person-card person-right">
+        <div class="photo-frame">
+          <img src="male.jpeg" alt="Male" class="person-photo" />
+          <div class="photo-glow"></div>
+        </div>
+        <p class="person-name">😽 Male</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       MODAL: "No acepta" mensajes en bucle
+  ══════════════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal glass">
+      <div class="modal-emoji">😼</div>
+      <p class="modal-msg" id="modal-msg">¿Seguraaa? 😼💕</p>
+      <button class="modal-close-btn" id="modal-close">Volver al contrato 💕</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN 3 — CELEBRACIÓN FINAL
+  ══════════════════════════════════════════════ -->
+  <section id="celebration" class="section hidden">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="celebration-content">
+      <div class="celeb-glow"></div>
+
+      <h1 class="celeb-title">💖 CONTRATO ACEPTADO 💖</h1>
+      <p class="celeb-subtitle">Ahora ya no hay escapatoria 😼💕</p>
+
+      <div class="celeb-gifs">
+        <img src="Cat GIF.gif" alt="cat gif" class="celeb-gif" />
+        <img src="Dance Cat GIF.gif" alt="dance cat" class="celeb-gif" />
+      </div>
+
+      <div class="signatures">
+        <div class="signature-card glass">
+          <p class="sig-text">💕 Alem ✍️</p>
+          <div class="sig-line"></div>
+        </div>
+        <div class="signature-heart">❤️</div>
+        <div class="signature-card glass">
+          <p class="sig-text">😽 Male ✍️</p>
+          <div class="sig-line"></div>
+        </div>
+      </div>
+
+      <p class="celeb-footer">Válido para siempre ♾️ — sellado con amor</p>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
